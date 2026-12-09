@@ -44,9 +44,9 @@ The sample material illustrates the workflow; it is not presented as a second cl
 
 *The demo opens with an introduction before entering the component review.*
 
-## Try it locally
+## Try the demo
 
-Open `demo/index.html` in a modern browser. No installation or account is required. To use a local HTTP server, run `npm run serve` and open the address it prints.
+[Open the demo](https://laumujica.github.io/variant-reconciliation-system/) in your browser. No installation or account is required.
 
 To explore the whole flow, follow the [demo guide](docs/DEMO_GUIDE.md). Decisions remain in the current browser. **Reset demo** clears this demo’s decisions, notes and attachments after confirmation. Attached files remain in the visitor’s browser; the Markdown export includes file names and reference links, with files available to download separately.
 
@@ -63,7 +63,6 @@ To explore the whole flow, follow the [demo guide](docs/DEMO_GUIDE.md). Decision
 | `docs/DEMO_GUIDE.md` | A short walkthrough of the public demonstration |
 | `docs/VALIDATION.md` | Validation results and remaining checks |
 | `scripts/check.mjs` | Content, isolation and workflow checks |
-| `scripts/serve.mjs` | Dependency-free local server |
 
 ## Technology and scope
 
