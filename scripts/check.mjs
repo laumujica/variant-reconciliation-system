@@ -44,7 +44,7 @@ class NodeStub{
 }
 const nodes=new Map();
 const get=q=>{if(!nodes.has(q))nodes.set(q,new NodeStub());return nodes.get(q);};
-get('#globalReviewer').value='Reviewer';
+get('#globalReviewer').value='Client';
 const memory=new Map(),alerts=[],blobs=[],downloads=[];
 const context={window:{VRS_FIXTURES:data,scrollTo(){}},document:{querySelector:get,querySelectorAll:()=>[],getElementById:id=>get('#'+id),createElement:()=>{const n=new NodeStub();n.click=()=>downloads.push(n.download);return n;},body:new NodeStub()},localStorage:{getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v)},console,Date,Blob,URL:{createObjectURL:b=>{blobs.push(b);return 'blob:test';},revokeObjectURL(){}},setTimeout:fn=>{fn();return 0;},alert:m=>alerts.push(m),confirm:()=>true};
 vm.createContext(context);
@@ -53,6 +53,7 @@ vm.runInContext(instrumented,context);
 const engine=context.window.reviewTest;
 context.URL=Object.assign(class extends URL{},context.URL);
 check('fresh review blocks final approval and export',()=>{assert(!engine.resolved());assert(!engine.locked());assert(!engine.ready());engine.export();assert.equal(downloads.length,0);assert(alerts.length>0);});
+check('client cannot export',()=>{const n=downloads.length;engine.export();assert.equal(downloads.length,n);assert(alerts.at(-1).includes('Switch to Admin'));});
 check('single and multi selections preserve their extracted content',()=>{
   const opening=engine.state.components.c01;opening.selected=['c01_a'];opening.approved=true;opening.note='Keep this opening.';
   const callouts=engine.state.components.c04;callouts.selected=['c04_q1','c04_q3'];callouts.approved=true;
@@ -116,7 +117,7 @@ check('attachment bytes and metadata remain available after adding',()=>{
   assert.equal(storedFile.size,referenceFile.size);
   assert(engine.normalize(JSON.parse(memory.get('vrs-demo-visual-2'))).components.c08.references.some(r=>r.name==='reference.txt'));
 });
-engine.export();
+get('#globalReviewer').value='Admin';engine.export();
 const exported=await blobs.at(-1).text();
 check('export includes selections, notes, exclusions and source notes',()=>{
   assert.equal(downloads.at(-1),'Creative_Collaboration_Approved_Content.md');

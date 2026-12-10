@@ -35,14 +35,14 @@ This public edition condenses the working prototype into **3 source variants, 4 
 | --- | --- |
 | Client-specific source material and identity | Replacement sample text, document previews and an independent visual style |
 | Shared review data through Firebase Firestore | Browser-local decisions and notes |
-| A separate producer/admin workflow | Text QA and export accessible for exploration |
+| A separate producer/admin workflow | Simulated Client and Admin roles; text review and export are available as Admin |
 | Real client decisions | A fresh, resettable review for each browser |
 
 The sample material illustrates the workflow; it is not presented as a second client project. The system records human decisions. It does not automatically audit unseen files, choose content, merge wording or produce an InDesign document.
 
 ![VRS demo home screen with the structured content review introduction.](screenshot-home-05.10.26.png)
 
-*The demo opens with an introduction before entering the component review.*
+*The demo opens on the source variants for review.*
 
 ## Project files
 
