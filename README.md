@@ -2,69 +2,71 @@
 
 # Variant Reconciliation System
 
-**A real creative workflow turned into a structured review tool.**
+**A structured way to make content decisions before production.**
 
-I developed the Variant Reconciliation System (VRS) during a client project with multiple AI-generated editorial variants. Before production could begin, the team needed to identify which differences mattered, decide what to preserve and establish an approved content reference.
+The Variant Reconciliation System (VRS) is a review tool developed from a real editorial workflow. It helps teams compare different versions of a page, make decisions component by component, and prepare an approved content reference for production.
 
-The VRS connects source variants, component decisions, reviewer notes, approval states and a checked content handoff. Its review interface was originally called the **Variant Decision Board (VDB)**.
+The original client-specific prototype was called the **Variant Decision Board (VDB)**. VRS is a public demonstration of the same approach, adapted with fictional material.
 
-**By Laura Mujica · 2026**  
+**Laura Mujica · 2026**  
 Creative workflow design · Content systems · AI-assisted development · Production research
 
-[Read the case study](docs/CASE_STUDY.md) · [Open DEMO](https://laumujica.github.io/variant-reconciliation-system/) · [How the demo works](docs/DEMO_GUIDE.md)
+[Open the demo](https://laumujica.github.io/variant-reconciliation-system/demo/)
 
-## Why I built it
+## The challenge
 
-Choosing one complete page image could discard useful content from another version. Comparing every visible difference could also create unnecessary decisions: repeated text, competing definitions and compatible sections needed different treatment.
+A client had developed the concept and content for a multi-volume book using AI-generated page images. Many pages existed in several versions, with differences in wording, layout and visual elements.
 
-I designed a review process that separates source exploration from meaningful content decisions. Reviewers choose by component, record the relevant context and produce an approved content package before layout and production.
+An initial audit revealed that rebuilding the pages as editable files would require many content decisions first. Selecting one complete version could mean losing useful material from another, while manually comparing every version made the review process difficult to track.
 
-## The working flow
+The client had limited time available, and we worked remotely across time zones. The process needed to make individual decisions clear and allow us to work asynchronously.
 
-1. **Sources:** inspect complete variants and add source notes.
-2. **Decisions:** choose one option or several compatible options, approve with any notes and references, select **None of these**, or exclude a component. Add reference files or links when needed. **None of these** can be approved with a supplied alternative file or link.
-3. **Approved summary:** inspect the selected material and copy approved text or reference images.
-4. **Activity:** review decisions and recorded actions.
-5. **Review & Export:** check the extracted wording and export a Markdown handoff.
+## The approach
 
-## A demonstration of the real system
+I designed a workflow that separates the source material into meaningful component groups. Instead of choosing an entire page, the client could compare the available options for each component, record decisions and add context.
 
-This public edition condenses the working prototype into **3 source variants, 4 component groups and 11 options**. It demonstrates single selection, multiple selection, notes, reference links and optional exclusion, followed by Text QA and export. Original client content and assets have been replaced with fictional AI-generated editorial pages titled *Creative Collaboration*.
+The original board was tested with the client on selected pages from two volumes. One review set contained **seven source versions and 13 component groups**; other pages could require a different number of decisions.
 
-| Original project | Public demonstration |
-| --- | --- |
-| Client-specific source material and identity | Replacement sample text, document previews and an independent visual style |
-| Shared review data through Firebase Firestore | Browser-local decisions and notes |
-| A separate producer/admin workflow | Simulated Client and Admin roles; text review and export are available as Admin |
-| Real client decisions | A fresh, resettable review for each browser |
+The tool evolved through use. An early version saved decisions only on the client’s computer. When the client traveled, we realized that I could not access those decisions. I then incorporated cloud storage so we could both work with the same information.
 
-The sample material illustrates the workflow; it is not presented as a second client project. The system records human decisions. It does not automatically audit unseen files, choose content, merge wording or produce an InDesign document.
+## How the review works
 
-![VRS demo home screen with the structured content review introduction.](screenshot-home-05.10.26.png)
+1. **Sources:** explore the complete page versions and add notes.
+2. **Decisions:** compare options for each component, select content, add context and record the decision.
+3. **Approved summary:** see the selected material together.
+4. **Activity:** review the history of decisions and changes.
+5. **Review & Export:** compare approved images with their extracted text, make corrections and export the checked content as a Markdown file.
 
-*The demo opens on the source variants for review.*
+The workflow also defines different responsibilities. The client makes content decisions, while the designer or administrator checks the text against the approved images and prepares the export.
 
-## Project files
+## The public demo
 
-| File or folder | Purpose |
-| --- | --- |
-| `demo/index.html` | Review interface |
-| `demo/styles.css` | Independent visual styling and responsive layout |
-| `demo/app.js` | Review engine adapted from v54 |
-| `demo/fixtures.js` | Replacement content and source/component relationships |
-| `demo/assets/` | Sample source documents and component previews |
-| `docs/CASE_STUDY.md` | Project story, role, areas of work, results and limitations |
-| `docs/DEMO_GUIDE.md` | A short walkthrough of the public demonstration |
-| `docs/VALIDATION.md` | Validation results and remaining checks |
-| `scripts/check.mjs` | Content, isolation and workflow checks |
+The demo uses three fictional AI-generated page versions, four component groups and 11 options. The sample content was created for this demonstration to protect the client’s material.
 
-## Technology and scope
+The public version illustrates the review process with simulated roles and locally saved decisions. It can be reset to explore the workflow again. The original prototype used cloud storage to share decisions between participants.
 
-HTML, CSS and vanilla JavaScript. The original project used Firebase Firestore for shared persistence and Vercel for online access. This public edition has no backend connection or runtime dependencies.
+![The VRS public demo showing three fictional page variants and the five review stages.](docs/assets/vrs-demo-current.png)
 
-The broader project also covered content auditing, visual and technical production rules, print tests, editable InDesign reconstruction experiments and specialist handoff. Those areas are documented in the case study; they are not implemented as features of this demo.
+The board works with prepared source material and component data. It does not automatically analyze newly uploaded pages or build an editable InDesign document.
+
+## My role
+
+I audited the source material, identified the decisions needed before production, designed the review workflow and interface, and directed its AI-assisted development.
+
+The wider project also included refining the identity manual, defining production requirements, testing editable page reconstruction, and assessing what would be needed to prepare the book for print.
+
+## Outcome and learning
+
+The client found the tool useful, and we used it to make progress on selected pages. The pilot helped clarify both the value of a shared review process and the scale of the work still ahead.
+
+The agreed time and budget were not sufficient to complete the broader production. After further diagnosis and testing, I explained the conditions required to continue and recommended a handoff to a specialist.
+
+The experience reinforced the importance of connecting an initial audit to a clear scope, and of revisiting that scope when the evidence shows that a project needs more time or different expertise.
+
+## Technology
+
+The public demo uses HTML, CSS and vanilla JavaScript. The original prototype used Firebase Firestore for shared data.
 
 ---
 
-**Laura Mujica · 2026 ⚡**  
-[lauramujica.com](https://lauramujica.com/)
+**Laura Mujica · 2026 ⚡**
