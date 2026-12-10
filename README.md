@@ -69,4 +69,5 @@ The public demo uses HTML, CSS and vanilla JavaScript. The original prototype us
 
 ---
 
-**Laura Mujica · 2026 ⚡**
+**Laura Mujica · 2026 ⚡**  
+[lauramujica.com](https://lauramujica.com/)
