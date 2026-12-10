@@ -25,7 +25,7 @@ I designed a review process that separates source exploration from meaningful co
 2. **Decisions:** choose one option or several compatible options, approve with any notes and references, select **None of these**, or exclude a component. Add reference files or links when needed. **None of these** can be approved with a supplied alternative file or link.
 3. **Approved summary:** inspect the selected material and copy approved text or reference images.
 4. **Activity:** review decisions and recorded actions.
-5. **Text QA & Export:** check the extracted wording and export a Markdown handoff.
+5. **Review & Export:** check the extracted wording and export a Markdown handoff.
 
 ## A demonstration of the real system
 

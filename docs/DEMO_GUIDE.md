@@ -9,7 +9,7 @@ The public demo uses fictional AI-generated editorial pages and condenses the or
 3. To retain an item with context, write a decision note and choose **Approve**. To remove supporting material, choose **Exclude component**. If no alternative is suitable, choose **None of these** and add instructions. Attach a file or add a link for an alternative, then select **Approve**. Without a reference, this choice remains pending. You can also accept an existing option or exclude the component. Each group also supports reference files and web links.
 4. Visit **Approved summary** to inspect the selections and notes. **Activity** shows the recorded actions.
 5. Resolve all four groups. A group is resolved when it is approved or excluded. Once all groups are resolved, selection controls are locked.
-6. In **Text QA & Export**, inspect the selected text against its source preview. Edit if necessary and confirm each applicable Text QA checkbox. Editing after confirmation clears that confirmation.
+6. In **Review & Export**, inspect the selected text against its source preview. Edit if necessary and confirm each applicable Text QA checkbox. Editing after confirmation clears that confirmation.
 7. Export the approved content package. Notes and exclusions are included. You remain in the export view after downloading.
 
 ## Important distinctions
