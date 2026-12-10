@@ -29,7 +29,7 @@ I designed a review process that separates source exploration from meaningful co
 
 ## A demonstration of the real system
 
-This public edition condenses the working prototype into **3 source variants, 4 component groups and 9 options**. It demonstrates single selection, multiple selection, notes, reference links and optional exclusion, followed by Text QA and export. Original client content and assets have been replaced with sample editorial material titled *Creative Collaboration*.
+This public edition condenses the working prototype into **3 source variants, 4 component groups and 11 options**. It demonstrates single selection, multiple selection, notes, reference links and optional exclusion, followed by Text QA and export. Original client content and assets have been replaced with fictional AI-generated editorial pages titled *Creative Collaboration*.
 
 | Original project | Public demonstration |
 | --- | --- |

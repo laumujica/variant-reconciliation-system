@@ -1,11 +1,11 @@
 # Try the Variant Reconciliation System
 
-The public demo uses replacement editorial content and condenses the original review into four component groups. It opens on the overview. Select **Open review** to enter the board.
+The public demo uses fictional AI-generated editorial pages and condenses the original review into four component groups. It opens on the overview. Select **Open review** to enter the board.
 
 ## A short walkthrough
 
 1. In **Sources**, open a document preview and add a source note. The preview supports Previous, Next and keyboard navigation.
-2. In **Decisions**, select an opening and choose **Approve**. Select several callouts in the multi-selection component and approve them together.
+2. In **Decisions**, select an opening and choose **Approve**. Select several sets of ideas in the multi-selection component and approve them together.
 3. To retain an item with context, write a decision note and choose **Approve**. To remove supporting material, choose **Exclude component**. If no alternative is suitable, choose **None of these** and add instructions. Attach a file or add a link for an alternative, then select **Approve**. Without a reference, this choice remains pending. You can also accept an existing option or exclude the component. Each group also supports reference files and web links.
 4. Visit **Approved summary** to inspect the selections and notes. **Activity** shows the recorded actions.
 5. Resolve all four groups. A group is resolved when it is approved or excluded. Once all groups are resolved, selection controls are locked.

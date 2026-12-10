@@ -1,11 +1,11 @@
-// Short public demonstration of the real review workflow.
+// Fictional AI-generated sample pages, prepared for public demonstration.
 window.VRS_FIXTURES = {
   "components": [
     {
       "id": "c01",
-      "name": "Opening / Guide Description",
+      "name": "Opening / Introduction",
       "mode": "single",
-      "description": "Single choice: choose one opening and select Approve.",
+      "description": "Choose one introduction and approve it. Compare the wording in each source.",
       "options": [
         {
           "id": "c01_a",
@@ -14,122 +14,143 @@ window.VRS_FIXTURES = {
             1
           ],
           "src": 1,
-          "crop": "assets/components/c01_a.svg",
-          "text": "Creative work benefits from a shared starting point. This guide helps a small team clarify its purpose, compare possible directions and agree on the next step.",
-          "sub": "Sources V1"
+          "crop": "assets/components/sample-c01_a.webp",
+          "text": "A simple approach to doing better creative work together. Different perspectives, shared skills, and open ideas can turn a good idea into a stronger, more original result.",
+          "sub": "Source V1"
         },
         {
           "id": "c01_b",
-          "label": "Make room for good work",
+          "label": "Combine ideas and perspectives",
           "sources": [
             2
           ],
           "src": 2,
-          "crop": "assets/components/c01_b.svg",
-          "text": "Make room for good work. Agree on the question, explore a few useful alternatives and document the choice before producing the final materials.",
-          "sub": "Sources V2"
-        }
-      ]
-    },
-    {
-      "id": "c04",
-      "name": "Featured Callouts",
-      "mode": "multi",
-      "description": "Multiple choice: retain one or more compatible callouts and approve them together.",
-      "options": [
+          "crop": "assets/components/sample-c01_b.webp",
+          "text": "Work creatively together to combine ideas, skills, and perspectives. It helps teams find stronger, more original solutions.",
+          "sub": "Source V2"
+        },
         {
-          "id": "c04_q1",
-          "label": "Clarity before production",
+          "id": "c01_c",
+          "label": "Turn ideas into progress",
           "sources": [
-            1,
             3
           ],
-          "src": 1,
-          "crop": "assets/components/c04_q1.svg",
-          "text": "A clear decision is a useful production input.",
-          "sub": "Sources V1, V3"
-        },
-        {
-          "id": "c04_q2",
-          "label": "Document the reasoning",
-          "sources": [
-            1
-          ],
-          "src": 1,
-          "crop": "assets/components/c04_q2.svg",
-          "text": "Keep the reasoning alongside the choice.",
-          "sub": "Sources V1"
-        },
-        {
-          "id": "c04_q3",
-          "label": "Ask one useful question",
-          "sources": [
-            2
-          ],
-          "src": 2,
-          "crop": "assets/components/c04_q3.svg",
-          "text": "Ask the question that changes the next step.",
-          "sub": "Sources V2"
+          "src": 3,
+          "crop": "assets/components/sample-c01_c.webp",
+          "text": "Turn different ideas into shared progress. Creative collaboration helps teams think wider, create together, and achieve more.",
+          "sub": "Source V3"
         }
       ]
     },
     {
       "id": "c08",
-      "name": "Application / Team Use",
+      "name": "The process / Steps",
       "mode": "single",
-      "description": "Notes and references: choose a passage, optionally add a note or link, and select Approve.",
+      "description": "Choose a process. The versions use different step names and wording.",
       "options": [
         {
           "id": "c08_v1",
-          "label": "A short team review",
+          "label": "Explore, create, refine",
           "sources": [
             1
           ],
           "src": 1,
-          "crop": "assets/components/c08_v1.svg",
-          "text": "Before the meeting, gather the alternatives. During the review, decide by component. After the meeting, verify the selected wording and export the brief.",
-          "sub": "Sources V1"
+          "crop": "assets/components/sample-c08_v1.webp",
+          "text": "Explore — Bring ideas, questions, and different viewpoints.\nCreate — Build on ideas together and find promising directions.\nRefine — Shape the best idea into a clear, shared result.",
+          "sub": "Source V1"
         },
         {
           "id": "c08_v4",
-          "label": "A production handoff",
+          "label": "Discover, build, share",
           "sources": [
             3
           ],
           "src": 3,
-          "crop": "assets/components/c08_v4.svg",
-          "text": "Use the approved summary as a content reference. Check every selected passage, document exceptions and keep layout decisions separate.",
-          "sub": "Sources V3"
+          "crop": "assets/components/sample-c08_v4.webp",
+          "text": "Discover — Look for opportunities and gather a range of ideas.\nBuild — Combine ideas and develop them together.\nShare — Turn the best idea into something real and useful.",
+          "sub": "Source V3"
+        },
+        {
+          "id": "c08_v2",
+          "label": "Explore, create, refine — V2",
+          "sources": [
+            2
+          ],
+          "src": 2,
+          "crop": "assets/components/sample-c08_v2.webp",
+          "text": "Explore — Share ideas and different viewpoints to open up possibilities.\nCreate — Build on ideas together and test new directions.\nRefine — Choose the strongest idea and shape it into a clear result.",
+          "sub": "Source V2"
+        }
+      ]
+    },
+    {
+      "id": "c04",
+      "name": "Ideas to try",
+      "mode": "multi",
+      "description": "Choose one or more useful sets of ideas. Use a note to explain how to combine or edit them.",
+      "options": [
+        {
+          "id": "c04_q1",
+          "label": "Open idea round",
+          "sources": [
+            1
+          ],
+          "src": 1,
+          "crop": "assets/components/sample-c04_q1.webp",
+          "text": "Start with a short, open idea round.\nMix different skills and roles.\nBuild on ideas, not just critique them.",
+          "sub": "Source V1"
+        },
+        {
+          "id": "c04_q2",
+          "label": "Try a quick prototype",
+          "sources": [
+            2
+          ],
+          "src": 2,
+          "crop": "assets/components/sample-c04_q2.webp",
+          "text": "Run a short, open idea session.\nPair people with different perspectives.\nTurn one idea into a quick prototype.",
+          "sub": "Source V2"
+        },
+        {
+          "id": "c04_q3",
+          "label": "Set a shared focus",
+          "sources": [
+            3
+          ],
+          "src": 3,
+          "crop": "assets/components/sample-c04_q3.webp",
+          "text": "Set a clear, shared focus.\nInvite a mix of perspectives.\nTry a quick, low-pressure prototype.",
+          "sub": "Source V3"
         }
       ]
     },
     {
       "id": "c05",
-      "name": "About the Method",
+      "name": "Reflection prompt",
       "mode": "single",
-      "description": "Optional content: exclude this component if the opening already explains the method, or select and approve a supporting passage.",
+      "description": "Optional content: choose a reflection prompt or exclude this component.",
       "options": [
         {
           "id": "c05_v2",
-          "label": "A review method",
+          "label": "Learning together",
           "sources": [
             2
           ],
           "src": 2,
-          "crop": "assets/components/c05_v2.svg",
-          "text": "This method organizes existing alternatives into a small set of reviewable questions. The team keeps the useful differences and removes repetition before production.",
-          "sub": "Sources V2"
+          "crop": "assets/components/sample-c05_v2.webp",
+          "text": "What did we learn from working together? Which ideas felt most promising, and why?",
+          "sub": "Source V2"
         },
         {
           "id": "c05_v46",
-          "label": "Supporting callout",
+          "label": "Looking ahead",
           "sources": [
             3
           ],
           "src": 3,
-          "crop": "assets/components/c05_v46.svg",
-          "text": "Organize the alternatives before asking for a decision.",
-          "sub": "Sources V3"
+          "crop": "assets/components/sample-c05_v46.webp",
+          "text": "How did we work together? What helped, and what could we try differently next time?",
+          "sub": "Source V3"
         }
       ]
     }
@@ -138,26 +159,26 @@ window.VRS_FIXTURES = {
     {
       "id": 1,
       "label": "V1",
-      "file": "Creative Collaboration — draft 1.svg",
-      "drive": "assets/sources/v1.svg",
-      "thumb": "assets/sources/v1.svg",
-      "hi": "assets/sources/v1.svg"
+      "file": "Creative Collaboration — draft 1.webp",
+      "drive": "assets/sources/sample-v1.webp",
+      "thumb": "assets/sources/sample-v1.webp",
+      "hi": "assets/sources/sample-v1.webp"
     },
     {
       "id": 2,
       "label": "V2",
-      "file": "Creative Collaboration — draft 2.svg",
-      "drive": "assets/sources/v2.svg",
-      "thumb": "assets/sources/v2.svg",
-      "hi": "assets/sources/v2.svg"
+      "file": "Creative Collaboration — draft 2.webp",
+      "drive": "assets/sources/sample-v2.webp",
+      "thumb": "assets/sources/sample-v2.webp",
+      "hi": "assets/sources/sample-v2.webp"
     },
     {
       "id": 3,
       "label": "V3",
-      "file": "Creative Collaboration — draft 3.svg",
-      "drive": "assets/sources/v3.svg",
-      "thumb": "assets/sources/v3.svg",
-      "hi": "assets/sources/v3.svg"
+      "file": "Creative Collaboration — draft 3.webp",
+      "drive": "assets/sources/sample-v3.webp",
+      "thumb": "assets/sources/sample-v3.webp",
+      "hi": "assets/sources/sample-v3.webp"
     }
   ]
 };

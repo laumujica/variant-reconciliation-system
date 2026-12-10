@@ -16,15 +16,15 @@ const dataContext={window:{}};vm.createContext(dataContext);vm.runInContext(fixt
 const data=dataContext.window.VRS_FIXTURES;
 check('short demo dimensions and representative choices',()=>{
   assert.equal(data.sources.length,3);assert.equal(data.components.length,4);
-  assert.equal(data.components.reduce((n,c)=>n+c.options.length,0),9);
-  assert.equal(new Set(data.components.flatMap(c=>c.options.map(o=>o.id))).size,9);
+  assert.equal(data.components.reduce((n,c)=>n+c.options.length,0),11);
+  assert.equal(new Set(data.components.flatMap(c=>c.options.map(o=>o.id))).size,11);
   assert.equal(data.components.filter(c=>c.mode==='multi').length,1);
 });
-check('all source references and SVG assets resolve',()=>{
+check('all source references and image assets resolve',()=>{
   const sourceIDs=new Set(data.sources.map(s=>s.id));
   for(const c of data.components)for(const o of c.options){
     assert(o.sources.every(id=>sourceIDs.has(id)));assert(fs.existsSync(path.join(root,'demo',o.crop)));
-    assert(read('demo/'+o.crop).includes('<svg'));
+    assert(fs.statSync(path.join(root,'demo',o.crop)).size > 0);
   }
   for(const s of data.sources)assert(fs.existsSync(path.join(root,'demo',s.thumb)));
 });
@@ -57,7 +57,7 @@ check('single and multi selections preserve their extracted content',()=>{
   const opening=engine.state.components.c01;opening.selected=['c01_a'];opening.approved=true;opening.note='Keep this opening.';
   const callouts=engine.state.components.c04;callouts.selected=['c04_q1','c04_q3'];callouts.approved=true;
   assert(engine.summary(engine.components[0],0).includes('Keep this opening.'));
-  const summary=engine.summary(engine.components.find(c=>c.id==='c04'),1);assert(summary.includes('Clarity before production'));assert(summary.includes('Ask one useful question'));
+  const summary=engine.summary(engine.components.find(c=>c.id==='c04'),1);assert(summary.includes('Open idea round'));assert(summary.includes('Set a shared focus'));
   assert(!engine.ready());
 });
 check('all resolved groups lock selections but still require Text QA',()=>{
@@ -92,7 +92,7 @@ check('None of these clears approval and blocks export until resolved',()=>{
 check('reference links validate protocol and survive saved state',()=>{
   assert.equal(engine.addLink('c08','javascript:alert(1)'),false);
   assert.equal(engine.addLink('c08','https://example.org/reference'),true);
-  const saved=engine.normalize(JSON.parse(memory.get('vrs-demo-short-1')));
+  const saved=engine.normalize(JSON.parse(memory.get('vrs-demo-visual-2')));
   assert(saved.components.c08.references.some(r=>r.url==='https://example.org/reference'));
 });
 // Exercise attachment metadata and binary storage with an in-memory IndexedDB
@@ -114,17 +114,17 @@ const fileRef=engine.state.components.c08.references.find(r=>r.kind==='file');
 const storedFile=await engine.fileOperation('get',fileRef.id);
 check('attachment bytes and metadata remain available after adding',()=>{
   assert.equal(storedFile.size,referenceFile.size);
-  assert(engine.normalize(JSON.parse(memory.get('vrs-demo-short-1'))).components.c08.references.some(r=>r.name==='reference.txt'));
+  assert(engine.normalize(JSON.parse(memory.get('vrs-demo-visual-2'))).components.c08.references.some(r=>r.name==='reference.txt'));
 });
 engine.export();
 const exported=await blobs.at(-1).text();
 check('export includes selections, notes, exclusions and source notes',()=>{
   assert.equal(downloads.at(-1),'Creative_Collaboration_Approved_Content.md');
-  for(const text of ['Keep this opening.','Prefer the shorter introduction.','Decision: Excluded','Decision: Approved','Use for the pilot only.','A clear decision is a useful production input.','Ask the question that changes the next step.','Text QA: Confirmed','Source variants: 3','Reference link: https://example.org/reference','Reference link: https://example.org/pilot','Attachment: reference.txt'])assert(exported.includes(text),text);
+  for(const text of ['Keep this opening.','Prefer the shorter introduction.','Decision: Excluded','Decision: Approved','Use for the pilot only.','Start with a short, open idea round.','Set a clear, shared focus.','Text QA: Confirmed','Source variants: 3','Reference link: https://example.org/reference','Reference link: https://example.org/pilot','Attachment: reference.txt'])assert(exported.includes(text),text);
 });
 check('persisted review restores notes and selections',()=>{
   engine.save(true,'Checked persistence','Approved review');
-  const saved=JSON.parse(memory.get('vrs-demo-short-1'));const restored=engine.normalize(saved);
+  const saved=JSON.parse(memory.get('vrs-demo-visual-2'));const restored=engine.normalize(saved);
   assert.equal(restored.sourceNotes[1],'Prefer the shorter introduction.');assert.equal(restored.components.c01.note,'Keep this opening.');assert.equal(restored.components.c01.selected[0],'c01_a');
 });
 engine.chooseNone('c05');
@@ -133,7 +133,7 @@ check('None of these approves a typed link and restores its approval',()=>{
   assert(engine.canApprove('c05','https://example.org/alternative'));
   assert(engine.approve('c05','Use this alternative.','https://example.org/alternative'));
   assert(engine.ready());assert(!engine.state.components.c05.qa);
-  const restored=engine.normalize(JSON.parse(memory.get('vrs-demo-short-1')));
+  const restored=engine.normalize(JSON.parse(memory.get('vrs-demo-visual-2')));
   assert(restored.components.c05.approved&&restored.components.c05.noneSelected);
   const card=engine.summary(engine.components.find(c=>c.id==='c05'),3);
   assert(card.includes('Alternative supplied by file or link.'));assert(card.includes('Use this alternative.'));
@@ -152,7 +152,7 @@ await engine.addFile('c05',referenceFile);
 check('None of these approves a file; removing the last reference reopens it',()=>{
   assert(engine.canApprove('c05'));assert(engine.approve('c05','Use the attached alternative.'));
   assert(engine.ready());
-  const restored=engine.normalize(JSON.parse(memory.get('vrs-demo-short-1')));
+  const restored=engine.normalize(JSON.parse(memory.get('vrs-demo-visual-2')));
   assert(restored.components.c05.approved);assert.equal(restored.components.c05.references[0].name,'reference.txt');
   engine.removeReference('c05',engine.state.components.c05.references[0].id);
   assert(!engine.state.components.c05.approved);assert(!engine.ready());assert(!engine.canApprove('c05'));
